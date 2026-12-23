@@ -1,11 +1,16 @@
 name: Release Commit
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions: {}
 
 jobs:
   release-commit:
+    if: github.repository == 'lumirelle/starter-ts'
     uses: lumirelle/workflows/.github/workflows/release-commit.yml@v12
     with:
       cache-preset: nub
