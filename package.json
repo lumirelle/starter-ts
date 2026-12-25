@@ -1,20 +1,24 @@
 {
   "name": "pkg-placeholder",
-  "type": "module",
   "version": "0.0.0",
-  "packageManager": "nub@0.11.3",
   "description": "_description_",
-  "author": "Lumirelle <lumirelle@outlook.com>",
-  "license": "MIT",
-  "funding": "https://github.com/sponsors/lumirelle",
+  "keywords": [],
   "homepage": "https://github.com/lumirelle/pkg-placeholder#readme",
+  "bugs": "https://github.com/lumirelle/pkg-placeholder/issues",
+  "license": "MIT",
+  "author": "Lumirelle <lumirelle@outlook.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lumirelle/pkg-placeholder.git"
   },
-  "bugs": "https://github.com/lumirelle/pkg-placeholder/issues",
-  "keywords": [],
+  "funding": "https://github.com/sponsors/lumirelle",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
   "sideEffects": false,
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
       "import": {
@@ -24,11 +28,28 @@
     },
     "./package.json": "./package.json"
   },
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.mts",
-  "files": [
-    "dist"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@lumirelle/code-style": "^0.2.0-beta.9",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "bumpp": "^12.3.0",
+    "changelogithub": "^15.0.5",
+    "knip": "^6.52.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "pkg-pr-new": "^0.0.95",
+    "publint": "^0.3.25",
+    "taze": "^21.3.0",
+    "tsdown": "^0.23.8",
+    "tsnapi": "^1.6.1",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
   "devEngines": {
     "packageManager": {
       "name": "nub",
@@ -37,36 +58,8 @@
     }
   },
   "engines": {
-    "node": "^22 || ^24 || >=26",
-    "bun": ">1"
+    "bun": ">1",
+    "node": "^22 || ^24 || >=26"
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
-    "@lumirelle/linter-config": "^0.1.0",
-    "@lumirelle/linter-plugins-eslint": "^0.1.0",
-    "@lumirelle/linter-plugins-oxlint": "^0.1.0",
-    "@lumirelle/tsconfig": "^0.2.0",
-    "@types/node": "^22.20.8",
-    "@vitest/coverage-v8": "^5.1.2",
-    "bumpp": "^12.3.0",
-    "changelogithub": "^15.0.5",
-    "eslint": "^10.16.0",
-    "knip": "^6.52.0",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "pkg-pr-new": "^0.0.95",
-    "publint": "^0.3.25",
-    "taze": "^21.3.0",
-    "tsdown": "^0.23.8",
-    "tsnapi": "^1.6.1",
-    "typescript": "npm:typescript-native-bridge@^6.0.3-bridge.22.tsgo.7.0.2",
-    "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "typescript": "$typescript"
-  }
+  "packageManager": "nub@0.11.3"
 }

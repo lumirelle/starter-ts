@@ -10,6 +10,7 @@
     "@arethetypeswrong/cli",
     "publint",
     "oxfmt",
+    "tsrs",
     // Node.js dependencies manager
     "taze",
     // Node.js releasing tools
