@@ -21,4 +21,4 @@ jobs:
       id-token: write
     with:
       repository: lumirelle/starter-ts
-      cache-preset: nub
+      cache-preset: aube
