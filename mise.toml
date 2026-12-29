@@ -81,4 +81,5 @@ run = "aube publish --provenance"
 
 [tasks.publish-commit]
 description = 'Publish the committed changes.'
-run = "pkg-pr-new publish"
+run = "echo '🎃 Just placeholder.'"
+# run = "pkg-pr-new publish"
