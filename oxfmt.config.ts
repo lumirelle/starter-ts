@@ -1,3 +1,3 @@
-import { oxfmt } from '@lumirelle/code-style'
+import { oxfmt } from '@lumirelle/code-style/oxfmt'
 
 export default oxfmt()
