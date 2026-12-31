@@ -1,0 +1,13 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[env]
+_.path = ['{{config_root}}/node_modules/.bin']
+
+[tasks.dev]
+run = "vitepress dev"
+
+[tasks.build]
+run = "vitepress build"
+
+[tasks.start]
+run = "vitepress preview"

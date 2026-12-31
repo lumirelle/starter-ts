@@ -1,5 +1,11 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
+monorepo_root = true
+
+[monorepo]
+config_roots = ["docs/", "playground/"]
+lockfile = true
+
 [tools]
 # Environments
 node = 'latest'
@@ -14,6 +20,7 @@ auto = true
 
 [env]
 _.path = ['{{config_root}}/node_modules/.bin']
+TSRS_LINT_RUN_EXTERNAL_CODE = "1"
 
 [tasks.dev]
 description = "Run the development build with hot reloading."
@@ -26,6 +33,18 @@ run = "tsdown --tsconfig tsconfig.lib.json"
 [tasks.start]
 description = "Run the source code."
 run = "node ./src/index.ts"
+
+[tasks.docs]
+description = "Run the docs in the specified mode."
+usage = '''
+arg "<mode>" help="The mode to run the docs in. Can be one of: dev, build, start."
+'''
+run = { task = "//docs:{{usage.mode}}" }
+
+[tasks.play]
+description = "Run the playground."
+depends = "build"
+run = { task = "//playground:play" }
 
 [tasks.check]
 description = 'Run all checks.'

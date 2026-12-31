@@ -4,16 +4,15 @@
     "test/__snapshots__/**",
   ],
   "ignoreDependencies": [
-    // Build tools
-    "tsdown",
     // Quality
     "@arethetypeswrong/cli",
-    "publint",
-    "oxfmt",
-    "tsrs",
     // Node.js releasing tools
-    "bumpp",
-    "changelogithub",
     "pkg-pr-new",
+    // Docs
+    "@unocss/reset",
+    "@vueuse/core",
+    "floating-vue",
+    "oxc-minify",
+    "pinia",
   ],
 }

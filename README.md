@@ -15,6 +15,14 @@ _{description}_
 
 ## Note for Developers
 
+Run `mise install` and `mise exec -- aube install` from the repository root.
+
+- `mise run play` builds the package and runs the example in `playground/`.
+- `mise run docs dev` starts the VitePress development server.
+- `mise run docs build` builds the site. Run `mise run docs start` to preview it.
+
+### Publishing
+
 This starter recommends using [NPM Trusted Publisher](https://github.com/e18e/ecosystem-issues/issues/201), where the release is done on CI to ensure the security of the packages.
 
 To do so, you need to run `aube publish` manually for the very first time to create the package on npm, and then run `npm trust` (npm v11.10+) to configure Trusted Publisher.

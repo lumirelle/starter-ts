@@ -9,12 +9,13 @@ steps {
   ["tsrs"] = (Builtins.tsc) {
     check = new CommandSpec {
       command = new Command {
-        argv = List("tsrs", "--build", "--noEmit", "{{workspace_indicator}}")
+        argv = List("tsrs", "--build", "--noEmit", "--runExternalCode", "{{workspace_indicator}}")
       }
       effect = "write"
     }
   }
   ["knip"] = (Builtins.knip) {
+    workspace_indicator = "hk.pkl"
     // Disable knip auto-fix, because it's dangerous
     fix = null
   }
