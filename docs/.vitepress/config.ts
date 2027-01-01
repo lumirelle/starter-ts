@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
 import UnoCSS from 'unocss/vite'
@@ -68,7 +69,17 @@ export default defineConfig({
 
   cleanUrls: true,
 
+  // VitePress renders its own HTML. Register the map before any module scripts.
+  async transformHtml(html, _id, { siteConfig }) {
+    const map = await readFile(`${siteConfig.outDir}/importmap.json`, 'utf8')
+    const json = map.replaceAll('<', String.raw`\u003c`)
+    return html.replace('<meta charset="utf-8">', (tag) => `${tag}\n    <script type="importmap">${json}</script>`)
+  },
+
   vite: {
+    environments: {
+      client: { build: { chunkImportMap: true } },
+    },
     optimizeDeps: {
       include: ['@shikijs/vitepress-twoslash/client'],
     },
