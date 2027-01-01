@@ -94,7 +94,8 @@ export default defineConfig({
         extensions: ['vue', 'md'],
       }),
       UnoCSS(unoConfig),
-      GroupIconVitePlugin(),
+      // The icon stylesheet can load before VitePress transforms the snippet in guide/install.md.
+      GroupIconVitePlugin({ defaultLabels: ['index.ts'] }),
     ],
   },
 
